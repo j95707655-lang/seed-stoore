@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بذور نادرة | متجرك للطبيعة الفريدة</title>
+    <style>
+        /* إعدادات الألوان والخطوط العامة - ألوان هادئة وطبيعية */
+        :root {
+            --primary-color: #2c5e43;      /* أخضر عشبي داكن ورصين */
+            --secondary-color: #8da189;    /* أخضر ميرمية ناعم */
+            --accent-color: #e28743;       /* برتقالي ترابي هادئ للتفاعل */
+            --bg-color: #f7f9f6;           /* خلفية بيضاء مائلة للخضرة مريحة */
+            --text-color: #33423a;         /* لون نص داكن مريح للعين */
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* الهيدر وشريط التنقل */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* الجزء الترحيبي (Hero Section) */
+        .hero {
+            background: linear-gradient(135px, #eef3ed 0%, #dbe6da 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--primary-color);
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #556b5e;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* الأقسام العامة */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 28px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* شريط الأقسام الجديد والمتجاوب */
+        .categories-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            padding: 5px;
+        }
+
+        .filter-btn {
+            background-color: #fff;
+            color: var(--text-color);
+            border: 1px solid #dbe2dc;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(44, 94, 67, 0.2);
+        }
+
+        /* شبكة المنتجات */
+        .seeds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* كارت المنتج */
+        .seed-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .seed-card.hidden {
+            display: none; /* لإخفاء العناصر عند الفلترة */
+        }
+
+        .seed-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .seed-image {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background-color: #f0f4f1;
+        }
+
+        .seed-info {
+            padding: 20px;
+        }
+
+        .seed-tag {
+            background-color: #eff5ef;
+            color: var(--primary-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .seed-info h3 {
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .seed-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            height: 44px;
+            overflow: hidden;
+        }
+
+        .seed-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1e422f;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background-color: #cb712b;
+        }
+
+        /* صفحة الشراء واستمارة البيانات */
+        .checkout-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-section {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbe2dc;
+            border-radius: 8px;
+            background-color: #fafbfc;
+            color: var(--text-color);
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        /* ملخص الطلب */
+        .order-summary {
+            background-color: #fcfdfe;
+            border: 1px dashed var(--secondary-color);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2ee;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 20px;
+            padding-top: 15px;
+            color: var(--primary-color);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-color);
+            color: #e1eae4;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">🌱 بذور خضروات نادرة</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#seeds">بذورنا النادرة</a></li>
+                <li><a href="#checkout">صفحة الشراء</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- الجزء الترحيبي للموقع -->
+    <section id="home" class="hero">
+        <h1>مجموعات البذور النادرة والحصرية</h1>
+        <p>تصفح الأقسام المخصصة بالأسفل واختار ما يناسب حديقتك الفريدة.</p>
+    </section>
+
+    <!-- قسم عرض المنتجات والأقسام -->
+    <section id="seeds" class="container">
+        <h2 class="section-title">تصفح حسب القسم</h2>
+        
+        <!-- شريط الأقسام المطلوب فتلرتها -->
+        <div class="categories-filter">
+            <button class="filter-btn active" onclick="filterSelection('all')">عرض الكل</button>
+            <button class="filter-btn" onclick="filterSelection('leafy')">خضراوات ورقيه</button>
+            <button class="filter-btn" onclick="filterSelection('fruits')">فواكه</button>
+            <button class="filter-btn" onclick="filterSelection('flowers')">زهور</button>
+            <button class="filter-btn" onclick="filterSelection('tomato')">طماطم</button>
+            <button class="filter-btn" onclick="filterSelection('pepper')">فلفل</button>
+            <button class="filter-btn" onclick="filterSelection('beans')">فاصوليا</button>
+            <button class="filter-btn" onclick="filterSelection('basil')">ريحان</button>
+            <button class="filter-btn" onclick="filterSelection('eggplant')">باذنجان</button>
+            <button class="filter-btn" onclick="filterSelection('corn')">ذرة</button>
+            <button class="filter-btn" onclick="filterSelection('radish')">فجل</button>
+        </div>
+
+        <!-- شبكة البذور مضاف إليها الأقسام (Data-Category) -->
+        <div class="seeds-grid">
+            
+            <!-- قسم: طماطم -->
+            <div class="seed-card" data-category="tomato">
+                <image src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpAI88nUczfvFfCTbpEEpfuWnOxxzapLmSjw&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الطماطم</span>
+                    <h3>طماطم شيري تايلاندي</h3>
+                    <p>عبوة 10 بذرة.</p>
+                    <div class="seed-footer"><span class="price">75 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+            <!-- قسم: فواكه -->
+            <div class="seed-card" data-category="fruits">
+            <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=500&q=80" alt="الفراولة البيضاء" style="width: 100%; height: 180px; object-fit: cover;">
+    
+                    <div class="seed-info">
+                    <span class="seed-tag">قسم الفواكه</span>
+                    <h3>🍓فراولة</h3>
+                    <p>باكت 50 بذرة.</p>
+            <div class="seed-footer"><span class="price">50 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+        </div>
+             </div>
+
+<div class="seed-card" data-category="fruits">
+    <img src="https://cdn.mafrservices.com/sys-master-root/hce/h14/10066076303390/230983_main.jpg" alt="الشهد التايلاندي الذهبي" style="width: 100%; height: 180px; object-fit: cover;">
+    
+    <div class="seed-info">
+        <span class="seed-tag">قسم الفواكه</span>
+        <h3>الشهد التايلاندي الذهبي</h3>
+        <p>عبوة 10 بذرة.</p>
+        <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+    </div>
+</div>
+
+
+<div class="seed-card" data-category="fruits">
+     <img src="https://img.youm7.com/ArticleImgs/2020/7/5/74638-image003-794681.jpg" alt="بطيخ أصفر تايلاندي" style="width: 100%; height: 180px; object-fit: cover;">
+    
+    <div class="seed-info">
+        <span class="seed-tag">قسم الفواكه</span>
+        <h3>بطيخ أصفر تايلاندي</h3>
+        <p>عبوة 10 بذرة.</p>
+        <div class="seed-footer"><span class="price">55 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+    </div>
+</div>
+
+
+
+            <!-- قسم: زهور -->
+            <div class="seed-card" data-category="flowers">
+               <image src ="https://media.zid.store/35f4531e-5b22-429a-a062-3a6ab1024247/e74ccf40-e230-4f32-8669-c586a00885dd.jpg" style="width: 100%; height: 180px; object-fit: cover;">
+               
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الزهور</span>
+                    <h3>قطيفة أصفر قائمة</h3>
+                    <p>بعبوة 20 بذرة تقريبا.</p>
+                    <div class="seed-footer"><span class="price">15 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+            <!-- قسم: خضراوات ورقيه -->
+            <div class="seed-card" data-category="leafy">
+                <image src="https://alahmadiashop.com/eg/wp-content/uploads/2019/11/048-Capuchi-lettuce-1.jpg" style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">خضراوات ورقية</span>
+                    <h3> خس كابوتشي تايلاندي </h3>
+                    <p>عبوة 30بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>  
+<div class="seed-card" data-category="leafy">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsnphpQXcQTEjmsLW9ZssipRVQPOUpXOhE9g&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">خضراوات ورقية</span>
+                    <h3> شبت</h3>
+                    <p>عبوة 1000بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+<div class="seed-card" data-category="leafy">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiFQo6Ay1S9yzDzTxH5r0YuR94i2W7I0bwiw&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">خضراوات ورقية</span>
+                    <h3> بقدونس </h3>
+                    <p>عبوة 1000بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+            <!-- قسم: فلفل -->
+            <div class="seed-card" data-category="pepper">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaMBHib-fL9zimKWDMZI8jt0UTP1dP7p5jkA&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفلفل</span>
+                    <h3>فلفل مكسيكي الوان قزمي</h3>
+                    <p>عبوة 10 بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.m</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+ <div class="seed-card" data-category="pepper">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1ajx1UyZ3S8hcS-7eQa0Pp2NoII_ur8w0BQ&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفلفل</span>
+                    <h3>فلفل هالبينو برتقالي</h3>
+                    <p>عبوة 15 بذرة.</p>
+                    <div class="seed-footer"><span class="price">35 ج.m</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+ <div class="seed-card" data-category="pepper">
+                <image src="https://cdn.salla.sa/AnBlA/0876e09a-e6e2-4ed7-90a4-1da0c67a7ae0-1000x1000-3VBKjWCquHQxll5VIcc7o2EqMpl8ois2MHzJbY4l.jpg"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفلفل</span>
+                    <h3>فلفل قزمي بنفسجي</h3>
+                    <p>عبوة 10 بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.m</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+            <!-- قسم: فاصوليا -->
+            <div class="seed-card" data-category="beans">
+                <image src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXJXwg__rkUSL1RkmJuX8cPVHK7_iuto1FLg&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفاصوليا</span>
+                    <h3>فاصوليا ارضي سوداء تايلاندي</h3>
+                    <p>عبوة 10 بذرة.</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+ <div class="seed-card" data-category="beans">
+                <image src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuQqcY996Lnqv8G4mcSvHT0edIo1GlHzvMyA&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفاصوليا</span>
+                    <h3>فاصوليا خضراء تايلاندي قرون تصل ل 50 و70 سنتي </h3>
+                    <p>عبوة 20 بذرة صنف متسلق يصل ل 4 و6 متر.</p>
+                    <div class="seed-footer"><span class="price">30 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+            <!-- قسم: ريحان -->
+            <div class="seed-card" data-category="basil">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtlJKoCRI_1DdDrTx4-EtvomD0E6av3l-w_g&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الريحان</span>
+                    <h3>الريحان الإيطالي الملكي</h3>
+                    <p>عبوة 10 بذرة .</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+<div class="seed-card" data-category="basil">
+                <image src="https://harraz.shop/wp-content/uploads/2022/12/Basil-Thai.jpg"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الريحان</span>
+                    <h3>الريحان التايلاندي</h3>
+                    <p>عبوة 10 بذرة .</p>
+                    <div class="seed-footer"><span class="price">20 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+            <!-- قسم: باذنجان -->
+            <div class="seed-card" data-category="eggplant">
+                <image src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1-kH3PYkHY41ZefslSSNJtBUMEfIEinj0cw&s "style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الباذنجان</span>
+                    <h3>  الباذنجان المخدد التايلاندي</h3>
+                    <p>عبوة 20 بذرة.</p>
+                    <div class="seed-footer"><span class="price">35 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+<div class="seed-card" data-category="eggplant">
+                <image src ="https://assets.wuiltstore.com/clza8g5u405vy01or94sg5tny_Screenshot_20240731_210757_Google.jpg "style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الباذنجان</span>
+                    <h3>الباذنجان الرومي</h3>
+                    <p>باكت 30 بذرة.</p>
+                    <div class="seed-footer"><span class="price">35 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- قسم: ذرة -->
+            <div class="seed-card" data-category="corn">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGkNuNNXVpNBLK0K8vMYf4DDfQBuAG77UrfA&s" style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الذرة</span>
+                    <h3>ذرة أسود بلاك تايلاندي</h3>
+                    <p>عبوة 10 بذرة.</p>
+                    <div class="seed-footer"><span class="price">150 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+            <div class="seed-card" data-category="corn">
+                <image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbVHF_ZeVI3tkVu3yHxyBbKKOehpPs6HcfKg&s" style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الذرة</span>
+                    <h3> ذرة كسر أرجوانية تايلاندي</h3>
+                    <p>عبوة 20 بذرة .</p>
+                    <div class="seed-footer"><span class="price">30 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+            <!-- قسم: فجل -->
+            <div class="seed-card" data-category="radish">
+                <image src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9GXyMSq4qgmSPIfMYEoxYM-7R8VHV-9l3BQ&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفجل</span>
+                    <h3>فجل أرجواني</h3>
+                    <p>عبوة 25 بذرة .</p>
+                    <div class="seed-footer"><span class="price">55 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+            <div class="seed-card" data-category="radish">
+                <image src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrQ9yCutukZ_ED6hTWrOu3iaO42BclUBWfIw&s"style="width: 100%; height: 180px; object-fit: cover;">
+                <div class="seed-info">
+                    <span class="seed-tag">قسم الفجل</span>
+                    <h3>فجل دايكوني  الياباني العملاق</h3>
+                    <p>عبوة 25 بذرة .</p>
+                    <div class="seed-footer"><span class="price">30 ج.م</span><a href="#checkout" class="btn">شراء</a></div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </section>
+
+    <!-- قسم الشراء وبيانات المستخدم -->
+    <section id="checkout" class="container">
+        <h2 class="section-title">إتمام الشراء وتوصيل البذور</h2>
+        <div class="checkout-section">
+            <div class="user-form">
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">بيانات المستلم</h3>
+                <form onsubmit="alert('تم استلام طلبك بنجاح! سنتواصل معك قريباً لشحن بذورك النادرة.'); return false;">
+                    <div class="form-group">
+                        <label for="name">الاسم بالكامل</label>
+                        <input type="text" id="name" placeholder="اكتب اسمك الثلاثي" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" placeholder="01xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">المحافظة / المدينة</label>
+                        <select id="city" required>
+                            <option value="">اختر المحافظة</option>
+                            <option value="cairo">القاهرة</option>
+                            <option value="giza">الجيزة</option>
+                            <option value="alex">الإسكندرية</option>
+                            <option value="Sharqia">الشرقية</option>
+                            <option value="Gharbia">الغربية</option>
+                       <option value="other">محافظة أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">العنوان بالتفصيل</label>
+                        <textarea id="address" rows="3" placeholder="اسم الشارع، رقم المبنى، الشقة" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%; padding: 14px; font-size: 16px;">تأكيد طلب الشراء</button>
+                </form>
+            </div>
+
+            <div class="order-summary">
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">ملخص طلبكِ</h3>
+                <div class="order-item"><span>بذور نادرة (اختيار عشوائي للعرض)</span><span>35 ج.م</span></div>
+                <div class="order-item" style="color: #666;"><span>تكلفة الشحن الآمن</span><span>30 ج.م</span></div>
+                <div class="order-total"><span>الإجمالي:</span><span>65 ج.م</span></div>
+                <p style="font-size: 12px; color: #777; margin-top: 20px; text-align: center;">ℹ️ الدفع عند الاستلام والتأكد من التغليف المفرغ للهواء لحماية البذور.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2026 متجر بذور خضروات نادرة. جميع الحقوق محفوظة بكل حب للطبيعة.</p>
+    </footer>
+
+    <!-- كود JavaScript بسيط جداً وسريع للربط والفلترة الفورية بدون تحميل الصفحة -->
+    <script>
+        function filterSelection(category) {
+            let cards = document.getElementsByClassName("seed-card");
+            let buttons = document.getElementsByClassName("filter-btn");
+            
+            // تحديث زر الأقسام النشط
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+                if(buttons[i].getAttribute("onclick").includes(category)) {
+                    buttons[i].classList.add("active");
+                }
+            }
+
+            // إخفاء وإظهار الكروت بناء على القسم
+            for (let i = 0; i < cards.length; i++) {
+                if (category === "all") {
+                    cards[i].classList.remove("hidden");
+                } else {
+                    if (cards[i].getAttribute("data-category") === category) {
+                        cards[i].classList.remove("hidden");
+                    } else {
+                        cards[i].classList.add("hidden");
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
